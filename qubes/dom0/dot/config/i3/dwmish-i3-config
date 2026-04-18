@@ -1,0 +1,14 @@
+set $mod Mod4
+set $dwmish python ~/.config/i3/i3-dwmish.py
+
+# Start/keep the daemon alive on reload
+exec_always --no-startup-id $dwmish daemon
+
+# DWM-like actions
+bindsym $mod+Shift+Return  exec --no-startup-id $dwmish promote         # swap focused <-> master
+bindsym $mod+v             exec --no-startup-id $dwmish push            # send focused to stack
+bindsym $mod+equal         exec --no-startup-id $dwmish inc             # grow master area
+bindsym $mod+minus         exec --no-startup-id $dwmish dec             # shrink master area
+bindsym $mod+m             exec --no-startup-id $dwmish monocle         # fullscreen toggle (monocle-ish)
+bindsym $mod+j             exec --no-startup-id $dwmish cycle           # next in stack
+bindsym $mod+k             exec --no-startup-id $dwmish cycleback       # prev in stack
